@@ -18,7 +18,7 @@ const pauseOverlay = document.querySelector<HTMLElement>('#pause-overlay')!
 const restartButton = document.querySelector<HTMLButtonElement>('#restart-button')!
 
 const fireworks = new FireworksSystem()
-fireworks.setCanvasWidth(boardCanvas.width)
+fireworks.setCanvasSize(boardCanvas.width, boardCanvas.height)
 
 const engine = new GameEngine({
   onScoreChange: (score) => {
