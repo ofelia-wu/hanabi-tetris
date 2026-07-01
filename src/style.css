@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+:root {
+  --hanabi-night-top: #050a24;
+  --hanabi-night-bottom: #10173d;
+  --hanabi-gold: #f4c542;
+  --hanabi-red: #e0483e;
+  --hanabi-purple: #b46fd1;
+  --hanabi-blue: #4fc3f7;
+  --hanabi-green: #6fd18a;
+  --hanabi-orange: #f2984a;
+  --hanabi-white: #f5f7ff;
+
+  --piece-i: var(--hanabi-blue);
+  --piece-o: var(--hanabi-gold);
+  --piece-t: var(--hanabi-purple);
+  --piece-s: var(--hanabi-green);
+  --piece-z: var(--hanabi-red);
+  --piece-j: #6f8fd1;
+  --piece-l: var(--hanabi-orange);
+
+  --panel-bg: rgba(245, 247, 255, 0.06);
+  --panel-border: rgba(245, 247, 255, 0.18);
+  --text-color: var(--hanabi-white);
+
+  --font-jp: 'Noto Sans JP', -apple-system, 'Hiragino Sans', 'Yu Gothic',
+    system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at top,
+    var(--hanabi-night-bottom),
+    var(--hanabi-night-top)
+  );
+  font-family: var(--font-jp);
+  color: var(--text-color);
+}
+
+#app {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.title h1 span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--hanabi-gold);
+  letter-spacing: 0.2em;
+}
+
+.layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+#board-canvas {
+  background: transparent;
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 0 24px rgba(79, 195, 247, 0.15);
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 140px;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  text-align: center;
+}
+
+.panel h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--hanabi-gold);
+}
+
+.panel h2 span {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: rgba(245, 247, 255, 0.6);
+  letter-spacing: 0.1em;
+}
+
+.panel p {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+#next-canvas {
+  background: transparent;
+  border-radius: 6px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 36, 0.82);
+  border-radius: 12px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+}
+
+.overlay-content h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.overlay-content h2 span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--hanabi-gold);
+}
+
+#restart-button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.4rem;
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--hanabi-night-top);
+  background: var(--hanabi-gold);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#restart-button:hover {
+  filter: brightness(1.08);
+}

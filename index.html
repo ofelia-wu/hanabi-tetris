@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>花火テトリス | Hanabi Tetris</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="title">
+        <h1>花火テトリス <span>Hanabi Tetris</span></h1>
+      </header>
+
+      <main class="layout">
+        <canvas id="board-canvas" width="300" height="600"></canvas>
+
+        <aside class="side-panel">
+          <section class="panel">
+            <h2>次のミノ<span>Next</span></h2>
+            <canvas id="next-canvas" width="120" height="120"></canvas>
+          </section>
+
+          <section class="panel">
+            <h2>スコア<span>Score</span></h2>
+            <p id="score-value">0</p>
+          </section>
+
+          <section class="panel">
+            <h2>レベル<span>Level</span></h2>
+            <p id="level-value">1</p>
+          </section>
+
+          <section class="panel">
+            <h2>最高記録<span>High Score</span></h2>
+            <p id="high-score-value">0</p>
+          </section>
+        </aside>
+      </main>
+
+      <div id="game-over-overlay" class="overlay hidden">
+        <div class="overlay-content">
+          <h2>ゲームオーバー <span>Game Over</span></h2>
+          <p>最終スコア <span id="final-score-value">0</span></p>
+          <button id="restart-button" type="button">もう一度 (Restart)</button>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="overlay-content">
+          <h2>一時停止 <span>Paused</span></h2>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
