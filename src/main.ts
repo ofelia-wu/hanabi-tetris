@@ -1,8 +1,14 @@
+import { SoundEngine } from './audio/sound'
 import { BOARD_COLS } from './game/board'
 import { GameEngine } from './game/engine'
 import { KeyboardController } from './input/keyboard'
 import { FireworksSystem } from './render/fireworks'
 import { colToPixelCenter, renderBoard, renderNextPreview, rowToPixelCenter } from './render/renderer'
+
+// Booms are timed to land when the rocket reaches its apex (see the rocket rise
+// time in fireworks.ts) rather than the instant the line clears.
+const BURST_SOUND_DELAY_MS = 490
+const BURST_SOUND_STAGGER_MS = 110
 
 const boardCanvas = document.querySelector<HTMLCanvasElement>('#board-canvas')!
 const nextCanvas = document.querySelector<HTMLCanvasElement>('#next-canvas')!
@@ -17,8 +23,12 @@ const gameOverOverlay = document.querySelector<HTMLElement>('#game-over-overlay'
 const pauseOverlay = document.querySelector<HTMLElement>('#pause-overlay')!
 const restartButton = document.querySelector<HTMLButtonElement>('#restart-button')!
 
+const muteIndicator = document.querySelector<HTMLElement>('#mute-indicator')!
+
 const fireworks = new FireworksSystem()
 fireworks.setCanvasSize(boardCanvas.width, boardCanvas.height)
+
+const sound = new SoundEngine()
 
 const engine = new GameEngine({
   onScoreChange: (score) => {
@@ -39,6 +49,18 @@ const engine = new GameEngine({
       y: rowToPixelCenter(row),
     }))
     fireworks.triggerLineClear(rowCenters, count)
+
+    // Sound: an immediate launch whistle, then a boom per burst timed to the
+    // rocket's apex. Bigger clears get louder, deeper booms.
+    sound.playLaunch()
+    const burstCount = count >= 4 ? 5 : count
+    const scale = 1 + count * 0.12
+    for (let i = 0; i < burstCount; i++) {
+      window.setTimeout(
+        () => sound.playBurst(scale),
+        BURST_SOUND_DELAY_MS + i * BURST_SOUND_STAGGER_MS,
+      )
+    }
   },
   onGameOver: (finalScore) => {
     finalScoreEl.textContent = String(finalScore)
@@ -55,6 +77,24 @@ restartButton.addEventListener('click', () => {
   gameOverOverlay.classList.add('hidden')
   engine.restart()
 })
+
+// Browsers block audio until a user gesture; unlock on the first key or click.
+const unlockAudio = () => sound.unlock()
+window.addEventListener('keydown', unlockAudio, { once: true })
+window.addEventListener('pointerdown', unlockAudio, { once: true })
+
+// M toggles mute. Handled here (not in KeyboardController) since it's audio, not
+// gameplay; the indicator in the controls panel reflects the current state.
+function updateMuteIndicator(): void {
+  muteIndicator.textContent = sound.isMuted ? '🔇' : '🔊'
+}
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'm' || event.key === 'M') {
+    sound.toggleMute()
+    updateMuteIndicator()
+  }
+})
+updateMuteIndicator()
 
 let lastTimestamp: number | undefined
 
